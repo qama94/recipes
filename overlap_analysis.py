@@ -14,6 +14,9 @@ def parse_ingredients(filepath):
     """Extract ingredients from a recipe markdown file.
 
     Expects a '## Ingredients' section followed by lines starting with '- '.
+
+    Returns:
+        list of str: Ingredient names in lowercase, or empty list if none found.
     """
     ingredients = []
     in_ingredients = False
@@ -60,7 +63,11 @@ def compute_overlap(recipes):
 
 
 def ingredient_frequency(recipes):
-    """Count how many recipes each ingredient appears in."""
+    """Count how many recipes each ingredient appears in.
+
+    Returns:
+        dict: Mapping of ingredient names to lists of recipe names.
+    """
     freq = defaultdict(list)
     for name, ingredients in recipes.items():
         for ing in ingredients:
@@ -93,8 +100,8 @@ def main():
     print("-" * 50)
     if overlaps:
         for a, b, shared in overlaps:
-            pct_a = len(shared) / len(recipes[a]) * 100
-            pct_b = len(shared) / len(recipes[b]) * 100
+            pct_a = len(shared) / len(recipes[a]) * 100 if recipes[a] else 0
+            pct_b = len(shared) / len(recipes[b]) * 100 if recipes[b] else 0
             print(f"\n  {a} & {b}: {len(shared)} shared ingredient(s)")
             print(f"    Shared: {', '.join(shared)}")
             print(f"    {pct_a:.0f}% of {a}, {pct_b:.0f}% of {b}")
